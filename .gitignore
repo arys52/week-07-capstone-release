@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+publish/
+App_Data/
+uploads/
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env*
+secrets.json
+appsettings.Local.json
+*.pfx
+*.user

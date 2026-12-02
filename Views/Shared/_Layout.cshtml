@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@ViewData["Title"] — Студенттер тізілімі</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<header class="border-bottom bg-white">
+    <nav class="container d-flex flex-wrap align-items-center gap-3 py-3" aria-label="Негізгі мәзір">
+        <a class="fw-bold text-decoration-none" asp-controller="Home" asp-action="Index">Студенттер тізілімі</a>
+        <a asp-controller="Students" asp-action="Index">Тізім</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span class="text-secondary">@(User.IsInRole("Admin") ? "Әкімші" : "Студент")</span>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="btn btn-outline-secondary btn-sm">Шығу</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Кіру</a>
+            <a asp-controller="Account" asp-action="Register">Тіркелу</a>
+        }
+    </nav>
+</header>
+<main class="container py-4">
+    @if (TempData["Message"] is string message)
+    {
+        <p class="alert alert-success" role="status">@message</p>
+    }
+    @RenderBody()
+</main>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

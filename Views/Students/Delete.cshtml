@@ -1,0 +1,9 @@
+@model Student
+@{ ViewData["Title"] = "Жоюды растау"; }
+<h1>Жоюды растау</h1>
+<p><strong>@Model.FirstName @Model.LastName</strong> тізілімнен жойылады.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" name="version" value="@Model.Version">
+    <button class="btn btn-danger">Жою</button>
+    <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Бас тарту</a>
+</form>

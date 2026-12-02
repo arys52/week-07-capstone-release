@@ -1,0 +1,10 @@
+@model AccountForm
+@{ ViewData["Title"] = "Кіру"; }
+<h1>Жүйеге кіру</h1>
+<form class="col-md-6" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="mb-3"><label asp-for="Email"></label><input class="form-control" asp-for="Email" autocomplete="username"><span class="text-danger" asp-validation-for="Email"></span></div>
+    <div class="mb-3"><label asp-for="Password"></label><input class="form-control" asp-for="Password" autocomplete="current-password"><span class="text-danger" asp-validation-for="Password"></span></div>
+    <button class="btn btn-primary">Кіру</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

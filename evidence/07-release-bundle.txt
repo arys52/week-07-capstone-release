@@ -1,0 +1,6 @@
+Command: dotnet publish -c Release -o ./publish
+Runtime target: net10.0
+Published Entry: StudentDirectory.dll
+SHA-256: 13C090300FCD2147C35A0F389E511DB088B50F7AE8A291F98693D0E0B3E1B22F
+Production mode verified using ASP.NET Core TestServer.
+Published DLL applied both migrations to a fresh SQLite database.

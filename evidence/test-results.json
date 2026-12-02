@@ -1,0 +1,128 @@
+[
+  {
+    "Id": "W01",
+    "Name": "Info and lab routes",
+    "Status": "PASS",
+    "Observed": "Three public MVC routes and the parameterized lab route returned the expected HTML."
+  },
+  {
+    "Id": "W02",
+    "Name": "Strongly typed product and course cards",
+    "Status": "PASS",
+    "Observed": "Three typed product cards, two course cards, availability and local Bootstrap verified."
+  },
+  {
+    "Id": "W03",
+    "Name": "EF Core Code-First relationships on SQLite",
+    "Status": "PASS",
+    "Observed": "Teachers -\u003E Departments, Products -\u003E Categories. SQL Server execution was unavailable."
+  },
+  {
+    "Id": "T17",
+    "Name": "Anonymous list and POST sign-out",
+    "Status": "PASS",
+    "Observed": "Protected GET redirected before login and after POST logout."
+  },
+  {
+    "Id": "T01",
+    "Name": "Valid registration receives Student role",
+    "Status": "PASS",
+    "Observed": "Registration succeeded and opened the protected student directory."
+  },
+  {
+    "Id": "T02",
+    "Name": "Invalid password is rejected",
+    "Status": "PASS",
+    "Observed": "Returned to the login form with a visible error."
+  },
+  {
+    "Id": "T03",
+    "Name": "Student role is denied delete",
+    "Status": "PASS",
+    "Observed": "Authenticated read was allowed, while deleting returned HTTP 403."
+  },
+  {
+    "Id": "T04",
+    "Name": "Admin creates and edits a student",
+    "Status": "PASS",
+    "Observed": "Created profile and reloaded persisted edit from the database."
+  },
+  {
+    "Id": "T05",
+    "Name": "Search by name, surname and specialty",
+    "Status": "PASS",
+    "Observed": "All three search fields returned matching records."
+  },
+  {
+    "Id": "T06",
+    "Name": "Pagination retains the active search",
+    "Status": "PASS",
+    "Observed": "Filtered pages showed five and two unique results."
+  },
+  {
+    "Id": "T13",
+    "Name": "Empty, unmatched and clamped search",
+    "Status": "PASS",
+    "Observed": "Page 0 clamped to 1 and unmatched filters showed the empty state."
+  },
+  {
+    "Id": "T07",
+    "Name": "JPEG and PNG avatars",
+    "Status": "PASS",
+    "Observed": "Both formats decoded, rendered and saved as randomized PNG files."
+  },
+  {
+    "Id": "T08",
+    "Name": "Reject wrong extension",
+    "Status": "PASS",
+    "Observed": "The form displayed the error. No student record was inserted."
+  },
+  {
+    "Id": "T14",
+    "Name": "Reject an avatar over 2 MB",
+    "Status": "PASS",
+    "Observed": "The form displayed the error. No student record was inserted."
+  },
+  {
+    "Id": "T15",
+    "Name": "Reject mismatched image content",
+    "Status": "PASS",
+    "Observed": "The form displayed the error. No student record was inserted."
+  },
+  {
+    "Id": "T11",
+    "Name": "Server rejects differing passwords",
+    "Status": "PASS",
+    "Observed": "Compare validation prevented the form from being saved."
+  },
+  {
+    "Id": "T16",
+    "Name": "Duplicate address is rejected",
+    "Status": "PASS",
+    "Observed": "Email input showed a duplicate-address validation message."
+  },
+  {
+    "Id": "T18",
+    "Name": "An outdated edit receives 409",
+    "Status": "PASS",
+    "Observed": "HTTP 409 rejected the stale edit while preserving the stored update."
+  },
+  {
+    "Id": "T12",
+    "Name": "Admin may confirm deletion",
+    "Status": "PASS",
+    "Observed": "POST deletion removed the profile and its Details returned HTTP 404."
+  },
+  {
+    "Id": "T10",
+    "Name": "Production smoke test on a clean database",
+    "Status": "PASS",
+    "Observed": "Production TestServer served HTML, signed in and wrote to a clean database."
+  },
+  {
+    "Id": "T09",
+    "Name": "Production HTTP 500 hides stack trace",
+    "Status": "PASS",
+    "Observed": "Client received a generic HTTP 500 page. EF logged the missing table."
+  }
+]

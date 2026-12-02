@@ -1,0 +1,27 @@
+@model StudentForm
+@{
+    var edit = Model.Id > 0;
+    ViewData["Title"] = edit ? "Студентті өңдеу" : "Студент қосу";
+}
+<h1>@ViewData["Title"]</h1>
+<form class="col-md-6" asp-action="@(edit ? "Edit" : "Create")"
+      asp-route-id="@(edit ? Model.Id : (int?)null)" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    @if (edit)
+    {
+        <input asp-for="Id" type="hidden">
+        <input asp-for="Version" type="hidden">
+    }
+    <div class="mb-3"><label asp-for="FirstName"></label><input class="form-control" asp-for="FirstName"><span class="text-danger" asp-validation-for="FirstName"></span></div>
+    <div class="mb-3"><label asp-for="LastName"></label><input class="form-control" asp-for="LastName"><span class="text-danger" asp-validation-for="LastName"></span></div>
+    <div class="mb-3"><label asp-for="Specialty"></label><input class="form-control" asp-for="Specialty"><span class="text-danger" asp-validation-for="Specialty"></span></div>
+    <div class="mb-3">
+        <label asp-for="Avatar"></label>
+        <input class="form-control" asp-for="Avatar" type="file" accept="image/jpeg,image/png" aria-describedby="avatarHelp">
+        <small class="form-text" id="avatarHelp">JPEG немесе PNG, ең көбі 2 МБ.</small>
+        <span class="d-block text-danger" asp-validation-for="Avatar"></span>
+    </div>
+    <button class="btn btn-primary">Сақтау</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Бас тарту</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
